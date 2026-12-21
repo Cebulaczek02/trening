@@ -149,6 +149,57 @@ header h1 small{font-weight:400;color:var(--mute);margin-left:6px}
 #animClose{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);font-weight:600}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}#months{scroll-behavior:auto}}
+
+/* ---------- karta "Dziś" ---------- */
+.foot{padding:10px 14px 14px;border-top:0}
+.tcard{position:relative;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#1a0d14,#120d1c);text-align:left}
+.tcard::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:var(--g2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.tcard:active{transform:scale(.98)}
+.foot .tcard{flex-direction:row}
+.tcard .tl{color:var(--ink)}
+.foot .tcard .go{color:#fff;font-size:13px}
+.foot .tcard .ring{color:var(--ink);font-size:13px}
+header h1{white-space:nowrap;font-size:24px}
+.nav{gap:0}
+.nav button{width:40px}
+header{padding-left:16px;padding-right:8px}
+.tcard .kcal{font-style:normal;font-size:13px;margin-top:2px}
+.tcard .tl{flex:1;display:flex;flex-direction:column;gap:2px}
+.tcard .tl span{font-size:13px;color:var(--mute)}
+.tcard .tl span::first-letter{text-transform:uppercase}
+.tcard .tl b{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.tcard .tl i{font-style:normal;font-size:13px;color:#b9b9b9}
+.ring{flex:none;width:56px;height:56px;position:relative;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.go{font-size:13px;font-weight:700;color:#fff;background:var(--g2);padding:7px 12px;border-radius:999px;white-space:nowrap}
+/* ---------- postępy ---------- */
+#prog{position:fixed;inset:0;background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);visibility:hidden}
+#prog.open{transform:none;visibility:visible}
+.pc{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.pc h3{margin:0 0 2px;font-size:17px}
+.pc .sub{font-size:13px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
+.big b{font-size:36px;letter-spacing:-.02em}
+.big span{font-size:14px;font-weight:600}
+.up{color:#ff8a5b}.down{color:#5fd38d}
+.wrow{display:flex;gap:8px;margin:12px 0}
+.wrow input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--ink);font:600 17px/1 inherit;padding:0 14px}
+.wrow input:focus{outline:none;border-color:#d62976}
+.btn{height:46px;padding:0 18px;border-radius:12px;font-weight:700;background:var(--g2);color:#fff}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+#wChart{display:block;width:100%;height:150px}
+.wl{display:flex;flex-direction:column;margin-top:8px}
+.wl div{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.wl span{color:var(--mute)}
+.wl button{width:36px;height:36px;color:var(--mute);font-size:20px}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.rec b{font-size:15px;font-weight:600}
+.rec strong{font-size:17px;text-align:right}
+.rec span{font-size:12px;color:var(--mute)}
+.rec em{font-style:normal;font-size:12px;text-align:right;color:#5fd38d}
+.bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bk textarea{width:100%;height:80px;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--ink);font:13px/1.3 ui-monospace,monospace;padding:10px}
+.msg{font-size:13px;color:#5fd38d;margin-top:8px;min-height:1em}
 </style>
 </head>
 <body>
@@ -157,6 +208,7 @@ header h1 small{font-weight:400;color:var(--mute);margin-left:6px}
   <header>
     <div class="hl"><h1 id="title">grudzień <small>2026</small></h1><span id="att" class="att" title="Obecność na treningach">—</span></div>
     <div class="nav">
+      <button id="progBtn" aria-label="Postępy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15l4-4 3 3 5-6"/></svg></button>
       <button id="prev" aria-label="Poprzedni miesiąc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button id="next" aria-label="Następny miesiąc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
@@ -165,8 +217,10 @@ header h1 small{font-weight:400;color:var(--mute);margin-left:6px}
   <div id="months"></div>
   <div id="newplan" class="newplan" hidden><b>Czas na nowy plan</b></div>
   <div class="foot">
-    <button id="todayBtn"><span>Dziś</span><b id="todayName">—</b></button>
-    <div class="kcal">ok. 2700 kcal</div>
+    <button id="todayBtn" class="tcard">
+      <span class="tl"><span id="todayLbl">Dziś</span><b id="todayName">—</b><i id="todayInfo"></i><em class="kcal">ok. 2700 kcal</em></span>
+      <span id="todayRing"></span>
+    </button>
   </div>
 </main>
 
@@ -179,6 +233,33 @@ header h1 small{font-weight:400;color:var(--mute);margin-left:6px}
   <div class="acts" id="acts">
     <button id="yes">Byłem</button>
     <button id="no">Nie byłem</button>
+  </div>
+</section>
+
+<section id="prog" aria-hidden="true">
+  <div class="top">
+    <button id="progBack" aria-label="Wróć"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div>Postępy</div>
+  </div>
+  <div class="body">
+    <div class="pc">
+      <h3>Waga ciała</h3>
+      <div class="big"><b id="wNow">—</b><span id="wDiff"></span></div>
+      <div class="wrow"><input id="wIn" inputmode="decimal" placeholder="Dzisiejsza waga, kg" aria-label="Dzisiejsza waga w kg"><button class="btn" id="wSave">Zapisz</button></div>
+      <svg id="wChart" aria-label="Wykres wagi"></svg>
+      <div class="wl" id="wList"></div>
+    </div>
+    <div class="pc">
+      <h3>Rekordy</h3>
+      <div class="sub">Największy ciężar wpisany w każdym ćwiczeniu</div>
+      <div id="recs"></div>
+    </div>
+    <div class="pc">
+      <h3>Kopia danych</h3>
+      <div class="sub">Skopiuj i zachowaj np. w notatkach. Wklej tu, żeby przywrócić.</div>
+      <div class="bk"><button class="btn" id="bkCopy">Kopiuj dane</button><textarea id="bkIn" placeholder="Wklej kopię danych" aria-label="Kopia danych do wczytania"></textarea><button class="btn ghost" id="bkLoad">Wczytaj kopię</button></div>
+      <div class="msg" id="bkMsg"></div>
+    </div>
   </div>
 </section>
 
@@ -731,6 +812,7 @@ monthsEl.addEventListener('scroll', () => {
 $('prev').onclick = () => goMonth(cur - 1, true);
 $('next').onclick = () => goMonth(cur + 1, true);
 addEventListener('keydown', e => {
+  if ($('prog').classList.contains('open')) return;
   if ($('day').classList.contains('open')) { if (e.key === 'Escape') closeDay(); return; }
   if (e.key === 'ArrowLeft') goMonth(cur - 1, true);
   if (e.key === 'ArrowRight') goMonth(cur + 1, true);
@@ -753,6 +835,18 @@ function attendance() {
 function renderFoot() {
   const p = planFor(TODAY);
   $('todayName').textContent = p ? p.t : 'Plan startuje 21 grudnia';
+  $('todayLbl').textContent = 'Dziś · ' + TODAY.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
+  let info = '', ring = '';
+  if (p && !p.rest) {
+    const r = rec(key(TODAY)), n = p.ex.length, done = p.ex.filter(e => r.d.includes(e.id)).length;
+    info = n + (n === 1 ? ' ćwiczenie' : n < 5 ? ' ćwiczenia' : ' ćwiczeń') + ' · Tydzień ' + weekOf(TODAY) + (p.ver ? ' · wersja ' + p.ver : '');
+    if (r.s === 'yes' || done === n) ring = `<span class="go">Zrobione ✓</span>`;
+    else if (!done) ring = `<span class="go">Zacznij →</span>`;
+    else { const C = 2 * Math.PI * 24, f = done / n;
+      ring = `<span class="ring"><svg viewBox="0 0 56 56"><defs><linearGradient id="rg"><stop offset="0" stop-color="#fa7e1e"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><circle cx="28" cy="28" r="24" fill="none" stroke="#262626" stroke-width="5"/><circle cx="28" cy="28" r="24" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg>${done}/${n}</span>`; }
+  } else if (p && p.rest) info = p.info || 'Dzień wolny, regeneracja';
+  $('todayInfo').textContent = info;
+  $('todayRing').innerHTML = ring;
   const b = [];
   if (TODAY >= NEW_PLAN) b.push('Czas na nowy plan');
   if (TODAY.getDay() === 1 && TODAY >= START && weekOf(TODAY) >= 2) b.push('Czas zaktualizować ciężary');
@@ -833,6 +927,7 @@ function openDay(k) {
   $('day').setAttribute('aria-hidden', 'false');
 }
 function closeDay() {
+  renderFoot();
   $('day').classList.remove('open');
   $('day').setAttribute('aria-hidden', 'true');
   openK = null;
@@ -928,6 +1023,91 @@ $('no').onclick = () => mark('no');
 let tx = null;
 $('day').addEventListener('touchstart', e => { tx = e.touches[0].clientX < 40 ? e.touches[0].clientX : null; }, { passive: true });
 $('day').addEventListener('touchend', e => { if (tx !== null && e.changedTouches[0].clientX - tx > 80) closeDay(); tx = null; });
+
+/* ================= postępy ================= */
+const LW = 'trening.waga';   // waga ciała: { 'rrrr-mm-dd': 78.5 }
+let W = {};
+try { W = JSON.parse(localStorage.getItem(LW)) || {}; } catch (e) { W = {}; }
+const saveW = () => { try { localStorage.setItem(LW, JSON.stringify(W)); } catch (e) {} };
+const num = v => parseFloat(String(v).replace(',', '.'));
+const fmt = v => (Math.round(v * 10) / 10).toLocaleString('pl-PL');
+const short = k => { const d = parse(k); return d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0'); };
+// nazwy ćwiczeń z planu
+const NAMES = {};
+for (const b of Object.values(BASE)) for (const e of [...b.ex, ...(b.A || []), ...(b.B || [])]) NAMES[e.id] ??= e.n;
+NAMES.sidelunge = 'Wykroki w bok z hantlem';
+
+function drawW() {
+  const svg = $('wChart'), ks = Object.keys(W).sort(), w = svg.clientWidth || 320, h = 150;
+  if (ks.length < 2) { svg.innerHTML = `<text x="${w / 2}" y="${h / 2}" fill="#8e8e8e" font-size="13" text-anchor="middle">${ks.length ? 'Wpisz wagę jeszcze jeden dzień, żeby zobaczyć wykres' : 'Wpisz pierwszą wagę'}</text>`; return; }
+  const v = ks.map(k => W[k]), lo = Math.min(...v) - .5, hi = Math.max(...v) + .5;
+  const t0 = parse(ks[0]) - 0, t1 = parse(ks[ks.length - 1]) - 0;
+  const X = k => 12 + (parse(k) - t0) / (t1 - t0) * (w - 24), Y = x => 14 + (hi - x) / (hi - lo) * (h - 34);
+  const pts = ks.map(k => X(k).toFixed(1) + ',' + Y(W[k]).toFixed(1)).join(' ');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = `<defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient>
+    <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d62976" stop-opacity=".28"/><stop offset="1" stop-color="#d62976" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="${X(ks[0]).toFixed(1)},${h - 20} ${pts} ${X(ks[ks.length - 1]).toFixed(1)},${h - 20}" fill="url(#wa)"/>
+    <polyline points="${pts}" fill="none" stroke="url(#wg)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${ks.map(k => `<circle cx="${X(k).toFixed(1)}" cy="${Y(W[k]).toFixed(1)}" r="3" fill="#fff"/>`).join('')}
+    <text x="12" y="${h - 4}" fill="#8e8e8e" font-size="11">${short(ks[0])}</text><text x="${w - 12}" y="${h - 4}" fill="#8e8e8e" font-size="11" text-anchor="end">${short(ks[ks.length - 1])}</text>`;
+}
+function renderProg() {
+  const ks = Object.keys(W).sort();
+  if (ks.length) {
+    const last = W[ks[ks.length - 1]], d = last - W[ks[0]];
+    $('wNow').textContent = fmt(last) + ' kg';
+    $('wDiff').className = d > 0 ? 'up' : d < 0 ? 'down' : '';
+    $('wDiff').textContent = ks.length > 1 ? (d > 0 ? '+' : d < 0 ? '−' : '±') + fmt(Math.abs(d)) + ' kg od ' + short(ks[0]) : '';
+  } else { $('wNow').textContent = '—'; $('wDiff').textContent = ''; }
+  const tk = key(TODAY);
+  if (document.activeElement !== $('wIn')) $('wIn').value = W[tk] ? fmt(W[tk]) : '';
+  $('wList').innerHTML = ks.slice(-8).reverse().map(k => `<div><span>${short(k)}</span><b>${fmt(W[k])} kg</b><button data-del="${k}" aria-label="Usuń wpis ${short(k)}">×</button></div>`).join('');
+  drawW();
+  // rekordy: największy ciężar na serię w każdym ćwiczeniu + o ile więcej niż pierwszy wpis
+  const R = {};
+  for (const k of Object.keys(S).sort()) for (const [id, vals] of Object.entries(S[k].w || {})) {
+    const m = Math.max(...vals.map(num).filter(x => x > 0));
+    if (!isFinite(m)) continue;
+    const r = R[id] ??= { first: m, max: m, at: k };
+    if (m > r.max) { r.max = m; r.at = k; }
+  }
+  const ids = Object.keys(R);
+  $('recs').innerHTML = ids.length ? ids.map(id => { const r = R[id], g = r.max - r.first;
+    return `<div class="rec"><b>${esc(NAMES[id] || id)}</b><strong>${fmt(r.max)} kg</strong><span>${short(r.at)}</span><em>${g > 0 ? '+' + fmt(g) + ' kg od startu' : ''}</em></div>`; }).join('')
+    : '<div class="sub" style="margin-top:10px">Wpisz kilogramy przy ćwiczeniach, a pojawią się tutaj.</div>';
+}
+function openProg() { renderProg(); $('prog').classList.add('open'); $('prog').setAttribute('aria-hidden', 'false'); requestAnimationFrame(drawW); }
+function closeProg() { $('prog').classList.remove('open'); $('prog').setAttribute('aria-hidden', 'true'); }
+$('progBtn').onclick = openProg;
+$('progBack').onclick = closeProg;
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('prog').classList.contains('open')) closeProg(); });
+addEventListener('resize', () => { if ($('prog').classList.contains('open')) drawW(); });
+$('wSave').onclick = () => {
+  const v = num($('wIn').value);
+  if (!(v > 20 && v < 400)) { $('wIn').focus(); return; }
+  W[key(TODAY)] = Math.round(v * 10) / 10; saveW(); $('wIn').blur(); renderProg();
+};
+$('wIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('wSave').click(); });
+$('wList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { delete W[b.dataset.del]; saveW(); renderProg(); } });
+$('bkCopy').onclick = async () => {
+  const txt = JSON.stringify({ app: 'trening', dni: S, waga: W });
+  try { await navigator.clipboard.writeText(txt); $('bkMsg').textContent = 'Skopiowano. Wklej to np. do Notatek.'; }
+  catch (e) { $('bkIn').value = txt; $('bkIn').select(); $('bkMsg').textContent = 'Zaznaczyłem dane w polu, skopiuj je ręcznie.'; }
+};
+$('bkLoad').onclick = () => {
+  try {
+    const j = JSON.parse($('bkIn').value);
+    if (j.app !== 'trening' || typeof j.dni !== 'object') throw 0;
+    S = j.dni || {}; W = j.waga || {}; save(); saveW();
+    for (const k in S) sync(k);
+    renderMonths(); renderFoot(); renderProg(); $('bkIn').value = '';
+    $('bkMsg').textContent = 'Wczytano kopię danych.';
+  } catch (e) { $('bkMsg').textContent = 'To nie wygląda na kopię z tej aplikacji.'; }
+};
+let px = null;
+$('prog').addEventListener('touchstart', e => { px = e.touches[0].clientX < 40 ? e.touches[0].clientX : null; }, { passive: true });
+$('prog').addEventListener('touchend', e => { if (px !== null && e.changedTouches[0].clientX - px > 80) closeProg(); px = null; });
 
 /* ================= start ================= */
 renderMonths();
