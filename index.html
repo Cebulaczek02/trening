@@ -145,7 +145,7 @@ header h1 small{font-weight:400;color:var(--mute);margin-left:6px}
 #anim .grab{width:38px;height:4px;border-radius:4px;background:#333;margin:0 auto 14px}
 #anim h3{margin:0;font-size:20px;letter-spacing:-.01em}
 #anim p{margin:2px 0 0;color:var(--mute);font-size:14px}
-#animSvg{display:block;width:100%;height:auto;margin:10px 0 12px;border-radius:16px;background:#f2f2f2}
+#animSvg{display:block;width:100%;height:auto;margin:10px 0 12px;border-radius:16px;background:#08090c;border:1px solid #1f2229}
 #animClose{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);font-weight:600}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}#months{scroll-behavior:auto}}
@@ -216,9 +216,9 @@ function ik(S, T, L1, L2, sg) {
 const F = 171;   // podłoga
 const ST = { x: 150, y: 98, t: 180, h1: [154, 100], f1: [154, 170] };   // stoi
 const line = (a, b, w, c, o) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${o ? ' opacity="' + o + '"' : ''}/>`;
-const EQ = '#c2c2c2', EQ2 = '#dcdcdc';
+const EQ = '#7d8496', EQ2 = '#3c414c';   // sprzęt: stal na ciemnym tle
 const L = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${EQ}" stroke-width="${w || 5}" stroke-linecap="round"/>`;
-const RC = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#4d4d4d"/>`;
+const RC = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#3a3e48" stroke="#6b7180" stroke-width="1"/>`;
 const SEAT = RC(94, 132, 42, 7) + L(114, 139, 114, F);
 const bench = (x1, x2, y) => RC(x1, y, x2 - x1, 7) + L(x1 + 8, y + 7, x1 + 8, F) + L(x2 - 8, y + 7, x2 - 8, F);
 
@@ -294,7 +294,7 @@ const A = {
     fr: [{ ...ST, h1: [194, 80], zg: 3, zo: 40, f2: [150, F - 1] }, { zo: -36 }] },
   sidebend: { v: 'front', pr: ['db1'], s: { e1: 1, e2: -1 }, ms: 2400,
     fr: [{ x: 150, y: 98, t: 180, h1: [134, 106], h2: [166, 104], f1: [142, F - 1], f2: [158, F - 1] }, { t: 197, h1: [114, 122], h2: [150, 96] }] },
-  stepup: { eq: `<rect x="158" y="131" width="54" height="40" rx="3" fill="#4d4d4d"/>`, pr: ['db'], s: { e1: 1, e2: 1 }, ms: 2600,
+  stepup: { eq: `<rect x="158" y="131" width="54" height="40" rx="3" fill="#3a3e48" stroke="#6b7180" stroke-width="1"/>`, pr: ['db'], s: { e1: 1, e2: 1 }, ms: 2600,
     fr: [{ x: 132, y: 98, t: 178, h1: [136, 102], f1: [176, 130], f2: [128, F - 1], fa1: 90 }, { x: 180, y: 60, t: 180, h1: [184, 64], f1: [182, 130], f2: [188, 128] }] }
 };
 A.press = A.legpress;   // niedzielna suwnica
@@ -338,7 +338,7 @@ function seg(a, b, w1, wm, w2, fill, stroke, hi) {
   const m = [a[0] + dx * .45, a[1] + dy * .45];
   const P = (p, s, w) => f1(p[0] + n[0] * s * w / 2) + ' ' + f1(p[1] + n[1] * s * w / 2);
   let o = `<path d="M${P(a, 1, w1)} Q${P(m, 1, wm * 1.25)} ${P(b, 1, w2)} A${w2 / 2} ${w2 / 2} 0 0 0 ${P(b, -1, w2)} Q${P(m, -1, wm * 1.25)} ${P(a, -1, w1)} A${w1 / 2} ${w1 / 2} 0 0 0 ${P(a, 1, w1)}Z" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="1.1"` : ''}/>`;
-  if (hi) o += `<path d="M${P(a, -1, w1 * .45)} Q${P(m, -1, wm * .7)} ${P(b, -1, w2 * .45)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="${f1(Math.max(1.5, wm * .18))}" stroke-linecap="round"/>`;
+  if (hi) o += `<path d="M${P(a, -1, w1 * .45)} Q${P(m, -1, wm * .7)} ${P(b, -1, w2 * .45)}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="${f1(Math.max(1.5, wm * .18))}" stroke-linecap="round"/>`;
   return o;
 }
 const part = (a, b, u0, u1) => [[a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0], [a[0] + (b[0] - a[0]) * u1, a[1] + (b[1] - a[1]) * u1]];
@@ -377,7 +377,7 @@ function draw(ex, p, id) {
     to1: pj(to1, zf), to2: pj(to2, -zf), hip: pj(hip, 0), sh: pj(sh, 0), neck: pj(neck, 0), head: pj(head, 0)
   };
   const ang = Math.atan2(P.head[1] - P.hip[1], P.head[0] - P.hip[0]) / R;
-  const SK = '#e4e4e4', SKF = front ? SK : '#c2c2c2', OUT = '#8a8a8a', M = 'url(#mu)', DARK = '#2b2b2b';
+  const SK = 'url(#sk)', SKF = front ? SK : '#3e4352', OUT = '#c9d0e0', M = 'url(#mu)', DARK = '#1b1d23';
   const arm = (a, b, c, col) =>
     seg(a, b, 10, 10.5, 8, col, OUT, 1) + (has('arm') ? seg(...part(a, b, .15, .85), 6, 7.5, 5, M) : '') +
     seg(b, c, 8, 8.5, 6, col, OUT, 1) + `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="4" fill="${col}" stroke="${OUT}" stroke-width="1.1"/>`;
@@ -390,38 +390,38 @@ function draw(ex, p, id) {
   let o = '';
   if (ex.eq) o += front ? `<g transform="${eqT(0)}">${ex.eq}</g>`
     : `<g transform="${eqT(-14)}" opacity=".55">${ex.eq}</g><g transform="${eqT(14)}">${ex.eq}</g>`;
-  if (id !== 'knee') { const c = pj([p.x, F + 2], 0); o += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="58" ry="7" fill="rgba(0,0,0,.07)"/>`; }
+  if (id !== 'knee') { const c = pj([p.x, F + 2], 0); o += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="70" ry="9" fill="url(#fl)"/>`; }
 
   // sztanga / hantle: tył przed ciałem, przód po ciele
   let back = '', fore = '';
-  const plate = (c, r, col) => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(r * (front ? .35 : CSY))}" ry="${r}" fill="${col}" stroke="#111" stroke-width="1"/>`;
+  const plate = (c, r, col) => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(r * (front ? .35 : CSY))}" ry="${r}" fill="${col}" stroke="#8c93a3" stroke-width="1"/>`;
   for (const pr of ex.pr || []) {
     const [kind, arg] = pr.split(':');
     if (kind === 'bar') {
       const m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2];
       const e1 = pj(m, 62), e2 = pj(m, -62);
-      back += plate(pj(m, -50), 21, DARK) + line(e2, pj(m, 0), 3.5, '#555');
-      fore += line(pj(m, 0), e1, 3.5, '#555') + plate(pj(m, 50), 21, DARK) + plate(pj(m, 50), 8, '#555');
+      back += plate(pj(m, -50), 21, DARK) + line(e2, pj(m, 0), 3.5, '#b8bec9');
+      fore += line(pj(m, 0), e1, 3.5, '#b8bec9') + plate(pj(m, 50), 21, DARK) + plate(pj(m, 50), 8, '#b8bec9');
     }
     if (kind === 'db' || kind === 'db1') {
-      const one = (h, z) => { const a = front ? pj([h[0] - 9, h[1]]) : pj(h, z - 8), b = front ? pj([h[0] + 9, h[1]]) : pj(h, z + 8); return line(a, b, 3, '#6d6d6d') + plate(a, 7, DARK) + plate(b, 7, DARK); };
+      const one = (h, z) => { const a = front ? pj([h[0] - 9, h[1]]) : pj(h, z - 8), b = front ? pj([h[0] + 9, h[1]]) : pj(h, z + 8); return line(a, b, 3, '#b8bec9') + plate(a, 7, DARK) + plate(b, 7, DARK); };
       back += kind === 'db' ? one(ha2, z2) : '';
       fore += one(ha1, z1);
     }
-    if (kind === 'cable') { const c = arg.split(',').map(Number); const m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2]; back += line(pj(c, 0), pj(m, 0), 1.6, '#6f6f6f'); }
+    if (kind === 'cable') { const c = arg.split(',').map(Number); const m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2]; back += line(pj(c, 0), pj(m, 0), 1.6, '#8c93a3'); }
     if (kind === 'handle') fore += line(P.ha2, P.ha1, 4, DARK);
     if (kind === 'sled') {
       const u = [0.707, 0.707], c = add(an1, [0.707, -0.707], 6), A1 = add(c, u, -22), B1 = add(c, u, 16);
       const q = [pj(A1, 24), pj(B1, 24), pj(B1, -24), pj(A1, -24)];
-      back += `<polygon points="${q.map(v => f1(v[0]) + ',' + f1(v[1])).join(' ')}" fill="#9a9a9a" stroke="#777"/>` + plate(pj(add(c, [0.707, -0.707], 18), -30), 14, DARK);
+      back += `<polygon points="${q.map(v => f1(v[0]) + ',' + f1(v[1])).join(' ')}" fill="#3a3e48" stroke="#8c93a3"/>` + plate(pj(add(c, [0.707, -0.707], 18), -30), 14, DARK);
     }
     // arm:x,y = ramię maszyny od osi do dłoni; kpad = wałek na kolanach; spad = poduszki na barkach; tower:x,z = słupek wyciągu z boku
-    if (kind === 'arm') { const c = arg.split(',').map(Number); back += line(pj(c, 0), pj(ha1, 0), 5, '#9a9a9a'); fore += line(P.ha2, P.ha1, 5, DARK); }
+    if (kind === 'arm') { const c = arg.split(',').map(Number); back += line(pj(c, 0), pj(ha1, 0), 5, '#6b7180'); fore += line(P.ha2, P.ha1, 5, DARK); }
     if (kind === 'kpad') fore += line(pj([kn1[0], kn1[1] - 7], -18), pj([kn1[0], kn1[1] - 7], 18), 11, DARK);
-    if (kind === 'spad') fore += line(pj([sh[0], sh[1] - 6], -20), pj([sh[0], sh[1] - 6], 20), 10, DARK) + line(pj([sh[0] - 8, sh[1] - 10], -24), pj([sh[0] - 8, -30], -24), 5, '#9a9a9a');
+    if (kind === 'spad') fore += line(pj([sh[0], sh[1] - 6], -20), pj([sh[0], sh[1] - 6], 20), 10, DARK) + line(pj([sh[0] - 8, sh[1] - 10], -24), pj([sh[0] - 8, -30], -24), 5, '#6b7180');
     if (kind === 'tower') { const [x, z] = arg.split(',').map(Number), m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2];
-      back += line(pj([x, -26], z), pj([x, F], z), 6, EQ) + line(pj([x, m[1]], z - 6), P.ha1, 1.6, '#6f6f6f'); fore += line(P.ha2, P.ha1, 4, DARK); }
-    if (kind === 'lever') { const c = arg.split(',').map(Number); fore += line(pj(c, 0), pj(an1, 0), 5, '#9a9a9a') + line(pj(an1, -16), pj(an1, 16), 13, DARK); }
+      back += line(pj([x, -26], z), pj([x, F], z), 6, EQ) + line(pj([x, m[1]], z - 6), P.ha1, 1.6, '#8c93a3'); fore += line(P.ha2, P.ha1, 4, DARK); }
+    if (kind === 'lever') { const c = arg.split(',').map(Number); fore += line(pj(c, 0), pj(an1, 0), 5, '#6b7180') + line(pj(an1, -16), pj(an1, 16), 13, DARK); }
   }
 
   // dalsza strona
@@ -440,14 +440,20 @@ function draw(ex, p, id) {
   if (has('glutes')) o += `<circle cx="${f1(glute[0])}" cy="${f1(glute[1])}" r="7" fill="${M}"/>`;
   if (has('delt')) o += [P.sh1, P.sh2].map(c => `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="6" fill="${M}"/>`).join('');
   // linia mostka i brzucha dla detalu
-  o += line(pj(add(add(hip, dv, 44), nF, 8), 0), pj(add(add(hip, dv, 8), nF, 8), 0), 1, 'rgba(0,0,0,.18)');
+  o += line(pj(add(add(hip, dv, 44), nF, 8), 0), pj(add(add(hip, dv, 8), nF, 8), 0), 1, 'rgba(255,255,255,.14)');
   // szyja i głowa
   o += seg(P.sh, P.neck, 8, 8, 7.5, SK, OUT) + ell(P.head, 10.5, 9, ang, SK).replace('/>', ` stroke="${OUT}" stroke-width="1.1"/>`);
   // bliższa strona
   o += leg(P.hp1, P.kn1, P.an1, P.to1, SK) + arm(P.sh1, P.el1, P.ha1, SK) + fore;
-  return o;
+  return o.replaceAll('fill="url(#mu)"', 'fill="url(#mu)" filter="url(#gl)"');
 }
-const DEFS = '<defs><linearGradient id="mu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec6a5c"/><stop offset="1" stop-color="#b9312a"/></linearGradient></defs><rect x="0" y="-34" width="300" height="214" fill="#f2f2f2"/>';
+const DEFS = '<defs>' +
+  '<linearGradient id="mu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb23e"/><stop offset=".55" stop-color="#ff4f7b"/><stop offset="1" stop-color="#d62976"/></linearGradient>' +
+  '<linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a93ab"/><stop offset="1" stop-color="#4a5062"/></linearGradient>' +
+  '<radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#262b38"/><stop offset="1" stop-color="#090a0d"/></radialGradient>' +
+  '<radialGradient id="fl"><stop offset="0" stop-color="#ff4f7b" stop-opacity=".28"/><stop offset="1" stop-color="#ff4f7b" stop-opacity="0"/></radialGradient>' +
+  '<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+  '</defs><rect x="0" y="-34" width="300" height="214" fill="url(#bg)"/><line x1="0" y1="172" x2="300" y2="172" stroke="rgba(255,255,255,.07)"/>';
 
 const el = document.getElementById('anim'), svg = document.getElementById('animSvg');
 let raf = 0, cur = null, curId = '', t0 = 0;
