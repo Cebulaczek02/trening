@@ -219,6 +219,7 @@ const line = (a, b, w, c, o) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixe
 const EQ = '#c2c2c2', EQ2 = '#dcdcdc';
 const L = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${EQ}" stroke-width="${w || 5}" stroke-linecap="round"/>`;
 const RC = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#4d4d4d"/>`;
+const SEAT = RC(94, 132, 42, 7) + L(114, 139, 114, F);
 const bench = (x1, x2, y) => RC(x1, y, x2 - x1, 7) + L(x1 + 8, y + 7, x1 + 8, F) + L(x2 - 8, y + 7, x2 - 8, F);
 
 // po kolei: v = widok, eq = sprzęt, pr = rzeczy ruszające się z ciałem, fr = klatki, ms = czas cyklu
@@ -261,9 +262,9 @@ const A = {
     fr: [{ x: 112, y: 140, t: -120, h1: [118, 150], f1: [140, 112], f2: [136, 114], fa1: -135, fa2: -135 }, { f1: [162, 90], f2: [158, 92] }] },
   legcurl: { eq: bench(92, 206, 122), pr: ['lever:206,128'], s: { e1: 1, e2: 1, k1: 1, k2: 1 }, ms: 2400,
     fr: [{ x: 166, y: 116, t: -90, h1: [112, 140], f1: [238, 118], f2: [236, 116], fa1: 10, fa2: 10 }, { f1: [190, 82], f2: [188, 80], fa1: 200, fa2: 200 }] },
-  lunge: { s: { e1: 1, e2: 1 }, ms: 2400,
+  lunge: { pr: ['db'], s: { e1: 1, e2: 1 }, ms: 2400,
     fr: [{ x: 152, y: 104, t: 180, h1: [160, 106], f1: [190, F - 1], f2: [114, 164], fa2: 40 }, { x: 150, y: 128, h1: [158, 130] }] },
-  calf: { eq: RC(150, 167, 48, 8), s: { e1: 1, e2: 1 }, ms: 1800,
+  calf: { eq: RC(150, 167, 48, 8), pr: ['spad'], s: { e1: 1, e2: 1 }, ms: 1800,
     fr: [{ x: 150, y: 96, t: 180, h1: [153, 99], f1: [150, 166], f2: [146, 166], fa1: 88, fa2: 88 }, { y: 86, h1: [153, 89], f1: [150, 156], f2: [146, 156], fa1: 40, fa2: 40 }] },
   plank: { s: { e1: 1, e2: 1 }, ms: 3000,
     fr: [{ x: 130, y: 150, t: 102, h1: [204, 168], h2: [200, 168], f1: [60, 162], f2: [58, 162], fa1: 10, fa2: 10 }, { y: 146 }] },
@@ -273,8 +274,28 @@ const A = {
     fr: [{ x: 140, y: 84, t: 12, h1: [150, 120], f1: [86, 136], f2: [84, 134], fa1: 140, fa2: 140 }, { t: 135, h1: [166, 58] }] },
   knee: { eq: L(90, -14, 210, -14, 5) + L(96, -14, 96, F, 3) + L(204, -14, 204, F, 3), s: { e1: 1, e2: 1 }, ms: 2200,
     fr: [{ x: 150, y: 90, t: 180, h1: [152, -12], h2: [148, -12], f1: [152, 162], f2: [148, 162], fa1: 30, fa2: 30 }, { y: 86, t: 186, f1: [186, 122], f2: [182, 120] }] },
-  sidelunge: { v: 'front', s: { e1: 1, e2: -1, k1: 1, k2: -1 }, ms: 2400,
-    fr: [{ x: 150, y: 104, t: 180, h1: [146, 88], h2: [154, 88], f1: [108, F - 1], f2: [192, F - 1], fa1: -80, fa2: 80 }, { x: 124, y: 124, h1: [120, 108], h2: [128, 108] }] }
+  sidelunge: { v: 'front', pr: ['db1'], s: { e1: 1, e2: -1, k1: 1, k2: -1 }, ms: 2400,
+    fr: [{ x: 150, y: 104, t: 180, h1: [146, 88], h2: [154, 88], f1: [108, F - 1], f2: [192, F - 1], fa1: -80, fa2: 80 }, { x: 124, y: 124, h1: [120, 108], h2: [128, 108] }] },
+  legext: { eq: SEAT + L(98, 132, 90, 70, 8), pr: ['lever:156,132'], s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ x: 118, y: 128, t: 175, h1: [126, 134], f1: [158, 166], fa1: 95 }, { f1: [190, 124], fa1: 165 }] },
+  adduct: { eq: SEAT + L(98, 132, 90, 70, 8), s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ x: 118, y: 128, t: 175, h1: [126, 134], f1: [156, 166], fa1: 95, zk: 58, za: 56 }, { zk: 12, za: 10 }] },
+  abduct: { eq: SEAT + L(98, 132, 90, 70, 8), s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ x: 118, y: 128, t: 175, h1: [126, 134], f1: [156, 166], fa1: 95, zk: 12, za: 10 }, { zk: 58, za: 56 }] },
+  hipthr: { eq: bench(30, 100, 128), pr: ['bar'], s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ x: 138, y: 152, t: -118, h1: [140, 146], f1: [188, F - 1], f2: [184, F - 1] }, { x: 146, y: 126, t: -90, h1: [148, 120] }] },
+  calfs: { eq: SEAT + RC(148, 165, 30, 8), pr: ['kpad'], s: { e1: 1, e2: 1 }, ms: 1800,
+    fr: [{ x: 118, y: 128, t: 178, h1: [134, 128], f1: [156, 164], fa1: 92 }, { f1: [156, 156], fa1: 45 }] },
+  ccrunch: { eq: L(236, -26, 236, F, 6) + `<circle cx="228" cy="-14" r="5" fill="${EQ}"/>`, pr: ['cable:228,-12', 'handle'], s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ x: 140, y: 130, t: 160, h1: [168, 74], f1: [104, F - 3], fa1: -80 }, { t: 128, h1: [190, 98] }] },
+  mcrunch: { eq: SEAT + L(98, 132, 92, 66, 8), pr: ['arm:112,30'], s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ x: 118, y: 128, t: 178, h1: [128, 72], f1: [152, F - 1], f2: [146, F - 1] }, { t: 146, h1: [154, 82] }] },
+  twist: { pr: ['tower:150,80'], s: { e1: 1, e2: 1 }, ms: 2400,
+    fr: [{ ...ST, h1: [194, 80], zg: 3, zo: 40, f2: [150, F - 1] }, { zo: -36 }] },
+  sidebend: { v: 'front', pr: ['db1'], s: { e1: 1, e2: -1 }, ms: 2400,
+    fr: [{ x: 150, y: 98, t: 180, h1: [134, 106], h2: [166, 104], f1: [142, F - 1], f2: [158, F - 1] }, { t: 197, h1: [114, 122], h2: [150, 96] }] },
+  stepup: { eq: `<rect x="158" y="131" width="54" height="40" rx="3" fill="#4d4d4d"/>`, pr: ['db'], s: { e1: 1, e2: 1 }, ms: 2600,
+    fr: [{ x: 132, y: 98, t: 178, h1: [136, 102], f1: [176, 130], f2: [128, F - 1], fa1: 90 }, { x: 180, y: 60, t: 180, h1: [184, 64], f1: [182, 130], f2: [188, 128] }] }
 };
 A.press = A.legpress;   // niedzielna suwnica
 
@@ -307,7 +328,8 @@ const MUS = {
   cabrow: 'back arm', preach: 'arm', push: 'arm', curl: 'arm', lat: 'delt', walk: 'quads glutes calves',
   sprint: 'quads hams glutes calves', jump: 'quads glutes calves', legpress: 'quads glutes', press: 'quads glutes',
   legcurl: 'hams', lunge: 'quads glutes', calf: 'calves', plank: 'abs', wall: 'quads', hyper: 'lowback glutes hams',
-  knee: 'abs', sidelunge: 'quads glutes'
+  knee: 'abs', sidelunge: 'quads glutes', legext: 'quads', adduct: 'quads', abduct: 'glutes', hipthr: 'glutes hams',
+  calfs: 'calves', ccrunch: 'abs', mcrunch: 'abs', twist: 'abs', sidebend: 'abs', stepup: 'quads glutes'
 };
 const f1 = v => v.toFixed(1);
 // kształt od a do b: szerokość w1 przy a, wm w środku (mięsień), w2 przy b
@@ -347,10 +369,11 @@ function draw(ex, p, id) {
   const [kn1, an1] = ik(hp1, p.f1, 37, 37, s.k1), [kn2, an2] = ik(hp2, p.f2, 37, 37, s.k2);
   const to1 = add(an1, dirv(p.fa1), 11), to2 = add(an2, dirv(p.fa2), 11);
   // głębokość: barki ±15, biodra ±9, dłonie wg chwytu, stopy ±10
-  const zs = 12, zh = GRIP[id] || 15, zp = 7, zf = id === 'legpress' || id === 'press' ? 13 : 10;
+  const zs = 12, zp = 7, zf = p.za ?? (id === 'legpress' || id === 'press' ? 13 : 10), zk = p.zk ?? (zp + zf) / 2 + 2;
+  const zh = p.zg ?? (GRIP[id] || 15), z1 = zh + (p.zo || 0), z2 = -zh + (p.zo || 0);
   const P = {
-    sh1: pj(sh1, zs), sh2: pj(sh2, -zs), el1: pj(el1, (zs + zh) / 2), el2: pj(el2, -(zs + zh) / 2), ha1: pj(ha1, zh), ha2: pj(ha2, -zh),
-    hp1: pj(hp1, zp), hp2: pj(hp2, -zp), kn1: pj(kn1, (zp + zf) / 2 + 2), kn2: pj(kn2, -(zp + zf) / 2 - 2), an1: pj(an1, zf), an2: pj(an2, -zf),
+    sh1: pj(sh1, zs), sh2: pj(sh2, -zs), el1: pj(el1, (zs + z1) / 2), el2: pj(el2, (z2 - zs) / 2), ha1: pj(ha1, z1), ha2: pj(ha2, z2),
+    hp1: pj(hp1, zp), hp2: pj(hp2, -zp), kn1: pj(kn1, zk), kn2: pj(kn2, -zk), an1: pj(an1, zf), an2: pj(an2, -zf),
     to1: pj(to1, zf), to2: pj(to2, -zf), hip: pj(hip, 0), sh: pj(sh, 0), neck: pj(neck, 0), head: pj(head, 0)
   };
   const ang = Math.atan2(P.head[1] - P.hip[1], P.head[0] - P.hip[0]) / R;
@@ -382,8 +405,8 @@ function draw(ex, p, id) {
     }
     if (kind === 'db' || kind === 'db1') {
       const one = (h, z) => { const a = front ? pj([h[0] - 9, h[1]]) : pj(h, z - 8), b = front ? pj([h[0] + 9, h[1]]) : pj(h, z + 8); return line(a, b, 3, '#6d6d6d') + plate(a, 7, DARK) + plate(b, 7, DARK); };
-      back += kind === 'db' ? one(ha2, -zh) : '';
-      fore += one(ha1, zh);
+      back += kind === 'db' ? one(ha2, z2) : '';
+      fore += one(ha1, z1);
     }
     if (kind === 'cable') { const c = arg.split(',').map(Number); const m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2]; back += line(pj(c, 0), pj(m, 0), 1.6, '#6f6f6f'); }
     if (kind === 'handle') fore += line(P.ha2, P.ha1, 4, DARK);
@@ -392,6 +415,12 @@ function draw(ex, p, id) {
       const q = [pj(A1, 24), pj(B1, 24), pj(B1, -24), pj(A1, -24)];
       back += `<polygon points="${q.map(v => f1(v[0]) + ',' + f1(v[1])).join(' ')}" fill="#9a9a9a" stroke="#777"/>` + plate(pj(add(c, [0.707, -0.707], 18), -30), 14, DARK);
     }
+    // arm:x,y = ramię maszyny od osi do dłoni; kpad = wałek na kolanach; spad = poduszki na barkach; tower:x,z = słupek wyciągu z boku
+    if (kind === 'arm') { const c = arg.split(',').map(Number); back += line(pj(c, 0), pj(ha1, 0), 5, '#9a9a9a'); fore += line(P.ha2, P.ha1, 5, DARK); }
+    if (kind === 'kpad') fore += line(pj([kn1[0], kn1[1] - 7], -18), pj([kn1[0], kn1[1] - 7], 18), 11, DARK);
+    if (kind === 'spad') fore += line(pj([sh[0], sh[1] - 6], -20), pj([sh[0], sh[1] - 6], 20), 10, DARK) + line(pj([sh[0] - 8, sh[1] - 10], -24), pj([sh[0] - 8, -30], -24), 5, '#9a9a9a');
+    if (kind === 'tower') { const [x, z] = arg.split(',').map(Number), m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2];
+      back += line(pj([x, -26], z), pj([x, F], z), 6, EQ) + line(pj([x, m[1]], z - 6), P.ha1, 1.6, '#6f6f6f'); fore += line(P.ha2, P.ha1, 4, DARK); }
     if (kind === 'lever') { const c = arg.split(',').map(Number); fore += line(pj(c, 0), pj(an1, 0), 5, '#9a9a9a') + line(pj(an1, -16), pj(an1, 16), 13, DARK); }
   }
 
@@ -470,13 +499,21 @@ const BASE = {
     { id: 'preach', n: 'Modlitewnik', p: 'biceps', s: 2, r: '10-12' },
     { id: 'push', n: 'Prostowanie ramion na wyciągu', p: 'triceps', s: 2, r: '10-12' },
     { id: 'walk', n: 'Marsz pod górkę', p: 'kondycja', r: '15-20 min' } ] },
-  3: { t: 'Nogi + skoczność', ex: [
-    { id: 'jump', n: 'Wyskoki w górę', p: 'skoczność', s: 3, r: '5' },
+  // środa i niedziela: ćwiczenia stałe + wersja A (tygodnie nieparzyste) albo B (parzyste)
+  3: { t: 'Nogi + brzuch', ex: [
     { id: 'legpress', n: 'Suwnica', p: 'uda, pośladki', s: 3, r: '8-10' },
     { id: 'legcurl', n: 'Uginanie nóg na maszynie', p: 'tył uda', s: 3, r: '10-12' },
-    { id: 'lunge', n: 'Wykroki', p: 'uda, pośladki', s: 2, r: '10', x: 'na nogę' },
-    { id: 'calf', n: 'Wspięcia na palce', p: 'łydki', s: 3, r: '12-15' },
-    { id: 'plank', n: 'Plank', p: 'brzuch', s: 3, r: '30-45 s' } ] },
+    { id: 'adduct', n: 'Przywodzenie nóg na maszynie', p: 'wewnętrzna strona uda', s: 3, r: '12-15' } ],
+    A: [
+    { id: 'lunge', n: 'Wykroki z hantlami', p: 'uda, pośladki', s: 3, r: '10', x: 'na nogę' },
+    { id: 'calf', n: 'Wspięcia na palce na maszynie, stojąc', p: 'łydki', s: 3, r: '12-15' },
+    { id: 'ccrunch', n: 'Brzuszki na wyciągu, klęcząc', p: 'brzuch', s: 3, r: '12-15' },
+    { id: 'twist', n: 'Skręty tułowia na wyciągu', p: 'boki brzucha', s: 3, r: '10-12', x: 'na stronę' } ],
+    B: [
+    { id: 'stepup', n: 'Wejścia na skrzynię z hantlami', p: 'uda, pośladki', s: 3, r: '10', x: 'na nogę' },
+    { id: 'calfs', n: 'Wspięcia na palce na maszynie, siedząc', p: 'łydki', s: 3, r: '12-15' },
+    { id: 'mcrunch', n: 'Brzuszki na maszynie', p: 'brzuch', s: 3, r: '12-15' },
+    { id: 'sidebend', n: 'Skłony boczne z hantlem', p: 'boki brzucha', s: 3, r: '12', x: 'na stronę' } ] },
   5: { t: 'Góra B', ex: [
     { id: 'incl', n: 'Wyciskanie hantli na skosie', p: 'górna klatka', s: 3, r: '8-10' },
     { id: 'pulldn', n: 'Ściąganie drążka do klatki', p: 'plecy', s: 3, r: '8-10' },
@@ -490,9 +527,15 @@ const BASE = {
   0: { t: 'Nogi + szybkość', ex: [
     { id: 'sprint', n: 'Przebieżki', p: 'szybkość', s: 6, r: '40 m', x: 'ok. 80% prędkości' },
     { id: 'press', n: 'Suwnica, lżej niż w środę', p: 'uda', s: 3, r: '10-12' },
-    { id: 'hyper', n: 'Wyprosty tułowia na ławce rzymskiej', p: 'dół pleców, pośladki', s: 3, r: '10-12' },
+    { id: 'hyper', n: 'Wyprosty tułowia na ławce rzymskiej', p: 'dół pleców, pośladki', s: 3, r: '10-12' } ],
+    A: [
     { id: 'legcurl', n: 'Uginanie nóg na maszynie', p: 'tył uda', s: 2, r: '10-12' },
-    { id: 'knee', n: 'Unoszenie kolan w zwisie', p: 'brzuch', s: 3, r: '10' } ] }
+    { id: 'hipthr', n: 'Unoszenie bioder na maszynie', p: 'pośladki', s: 3, r: '10-12' },
+    { id: 'mcrunch', n: 'Brzuszki na maszynie', p: 'brzuch', s: 3, r: '12-15' } ],
+    B: [
+    { id: 'legext', n: 'Prostowanie nóg na maszynie', p: 'przód uda', s: 2, r: '12-15' },
+    { id: 'abduct', n: 'Odwodzenie nóg na maszynie', p: 'pośladki', s: 3, r: '12-15' },
+    { id: 'ccrunch', n: 'Brzuszki na wyciągu, klęcząc', p: 'brzuch', s: 3, r: '12-15' } ] }
 };
 
 /* ================= etapy ================= */
@@ -536,13 +579,13 @@ function ownPlan(d, raw) {
   // niedziela: jeśli trening zrobiony już w sobotę, niedziela jest wolna
   if (wd === 0 && !raw && rec(key(addDays(d, -1))).t === 'yes') return { rest: true, t: 'Odpoczynek', st, info: 'Trening zrobiony w sobotę' };
   const b = BASE[wd];
-  let ex = b.ex.map(e => ({ ...e }));
+  const ver = b.A ? (weekOf(d) % 2 ? 'A' : 'B') : null;   // wersja A/B na zmianę co tydzień
+  let ex = [...b.ex, ...(ver ? b[ver] : [])].map(e => ({ ...e }));
   const slope = st.n >= 2 && st.n <= 4;   // dodatki na stok
   const light = st.n === 1 || st.n === 3 || st.n === 5;
 
-  if (slope && wd === 3) ex.push({ id: 'wall', n: 'Krzesełko przy ścianie', p: 'uda', s: 3, r: '30-45 s' });
-  // tylko w niedzielę; środowe uginanie zostaje
-  if (slope && wd === 0) ex = ex.map(e => e.id === 'legcurl' ? { id: 'sidelunge', n: 'Wykroki w bok', p: 'uda, pośladki', s: 2, r: '10', x: 'na nogę' } : e);
+  // tygodnie 3-16: w niedzielę ćwiczenie 4 zamienione na wykroki w bok
+  if (slope && wd === 0) ex[3] = { id: 'sidelunge', n: 'Wykroki w bok z hantlem', p: 'uda, pośladki', s: 2, r: '10', x: 'na nogę' };
 
   if (st.n === 4) {
     ex = ex.map(e => {
@@ -557,7 +600,7 @@ function ownPlan(d, raw) {
   const [v, inc, time] = st.walk;
   ex = ex.map(e => e.id === 'walk' ? { ...e, r: time, p: v + ' · nachylenie ' + inc } : e);
 
-  return { t: b.t, ex, st, pool: wd === 6 };
+  return { t: b.t, ex, st, ver, pool: wd === 6 };
 }
 
 /* ================= zapis ================= */
@@ -731,7 +774,7 @@ function renderDay() {
   const future = d > TODAY;
   $('dayDate').textContent = d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const canMove = !p.rest && d >= TODAY;   // przełożyć można dziś lub później
-  let h = `<h2>${esc(p.t)}</h2><div class="chips"><span class="stage">Tydzień ${weekOf(d)}${p.st.lighter ? ' · lżejszy' : ''}</span>` +
+  let h = `<h2>${esc(p.t)}</h2><div class="chips"><span class="stage">Tydzień ${weekOf(d)}${p.st.lighter ? ' · lżejszy' : ''}${p.ver ? ' · wersja ' + p.ver : ''}</span>` +
     (canMove ? '<button class="move" id="moveBtn">Przełóż na jutro →</button>' : '') + '</div>';
   if (p.info) h += `<p class="note">${esc(p.info)}</p>`;
   else if (!p.rest && !p.pool && p.st.note) h += `<p class="note">${esc(p.st.note)}</p>`;
