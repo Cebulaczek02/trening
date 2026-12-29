@@ -129,6 +129,7 @@ header h1 small{font-weight:400;color:var(--mute);margin-left:6px}
 .pick button.on[data-t=no]{background:var(--ink);color:var(--bg);border-color:transparent}
 .pick button[disabled]{opacity:.35;cursor:default}
 .acts.hide{display:none}
+.chips>*{white-space:nowrap}
 .hl{display:flex;align-items:center;gap:10px}
 .att{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);transition:all .3s}
 .att.low{background:#ff3b3b;border-color:#ff3b3b;color:#fff}
@@ -378,6 +379,36 @@ const A = {
   stepup: { eq: `<rect x="158" y="131" width="54" height="40" rx="3" fill="#3a3e48" stroke="#6b7180" stroke-width="1"/>`, pr: ['db'], s: { e1: 1, e2: 1 }, ms: 2600,
     fr: [{ x: 132, y: 98, t: 178, h1: [136, 102], f1: [176, 130], f2: [128, F - 1], fa1: 90 }, { x: 180, y: 60, t: 180, h1: [184, 64], f1: [182, 130], f2: [188, 128] }] }
 };
+Object.assign(A, {   // ćwiczenia z nowego planu
+  fly: { eq: SEAT + L(98, 132, 98, 66, 8), pr: ['gripm:112,14'], ms: 2600,
+    fr: [{ x: 118, y: 128, t: 180, h1: [141, 86], f1: [152, F - 1], f2: [146, F - 1], al: .5, zg: 54 }, { h1: [166, 86], al: .95, zg: 5 }] },
+  chpress: { eq: SEAT + L(98, 132, 98, 66, 8), pr: ['gripm:150,10'], ms: 2400,
+    fr: [{ x: 118, y: 128, t: 180, h1: [136, 88], f1: [152, F - 1], f2: [146, F - 1] }, { h1: [169, 84] }] },
+  dbbench: { eq: bench(92, 204, 122), pr: ['db'], ms: 2600,
+    fr: [{ x: 180, y: 116, t: -90, h1: [130, 64], f1: [216, F - 1], f2: [210, F - 1] }, { h1: [136, 104] }] },
+  skull: { eq: bench(92, 204, 122), pr: ['ez'], ms: 2400,
+    fr: [{ x: 180, y: 116, t: -90, h1: [128, 64], f1: [216, F - 1], f2: [210, F - 1] }, { h1: [106, 97] }] },
+  ezcurl: { pr: ['ez'], ms: 2200, fr: [{ ...ST, h1: [163, 100] }, { h1: [168, 60] }] },
+  hammer: { pr: ['dbh'], ms: 2200, fr: [{ ...ST }, { h1: [168, 60] }] },
+  cabcurl: { eq: L(222, -26, 222, F, 6) + `<circle cx="212" cy="160" r="5" fill="${EQ}"/>`, pr: ['cable:212,158', 'handle'], ms: 2200,
+    fr: [{ x: 142, y: 98, t: 180, h1: [158, 99], f1: [146, 170] }, { h1: [161, 60] }] },
+  inccurl: { eq: L(178, 128, 114, 64, 8) + L(168, 130, 204, 130, 8) + L(186, 134, 186, F) + L(126, 80, 112, F), pr: ['db'], ms: 2400,
+    fr: [{ x: 168, y: 122, t: -135, h1: [138, 140], f1: [216, F - 1], f2: [210, F - 1] }, { h1: [156, 100] }] },
+  rope: { eq: L(202, -26, 202, F, 6) + `<circle cx="192" cy="-14" r="5" fill="${EQ}"/>`, pr: ['rope:192,-12'], ms: 2200,
+    fr: [{ x: 140, y: 98, t: 172, h1: [162, 72], f1: [150, F - 1], f2: [142, F - 1], zg: 4 }, { h1: [158, 103], zg: 16 }] },
+  ohtri: { eq: RC(112, 124, 54, 7) + L(124, 128, 124, 88, 7) + L(118, 131, 118, F) + L(160, 131, 160, F), pr: ['dbv'], ms: 2400,
+    fr: [{ x: 140, y: 120, t: 180, h1: [120, 62], f1: [188, F - 1], f2: [182, F - 1] }, { h1: [146, 20] }] },
+  crossov: { pr: ['xcab:138,-16,88'], ms: 2600,
+    fr: [{ x: 142, y: 99, t: 168, h1: [170, 64], f1: [164, F - 1], f2: [128, F - 2], al: .5, zg: 54 }, { h1: [184, 86], al: .95, zg: 5 }] },
+  pullnar: { eq: A.pulldn.eq, pr: ['cable:150,-24', 'handle'], ms: 2600,
+    fr: [{ x: 140, y: 126, t: 190, h1: [150, 24], f1: [182, F - 1], f2: [176, F - 1] }, { h1: [150, 74] }] },
+  catlat: { v: 'front', eq: L(232, -26, 232, F, 6) + `<circle cx="224" cy="158" r="5" fill="${EQ}"/>`, pr: ['cab1:224,158'], s: { e1: 1, e2: -1 }, ms: 2400,
+    fr: [{ x: 150, y: 98, t: 180, h1: [140, 103], h2: [164, 94], f1: [142, F - 1], f2: [158, F - 1] }, { h1: [86, 56] }] },
+  facep: { eq: L(236, -26, 236, F, 6) + `<circle cx="226" cy="38" r="5" fill="${EQ}"/>`, pr: ['rope:226,38'], ms: 2400,
+    fr: [{ x: 142, y: 98, t: 182, h1: [191, 44], f1: [152, 170], f2: [134, 170], al: 1, zg: 5, ze: 9 }, { h1: [156, 36], al: .5, zg: 24, ze: 36 }] },
+  legcurls: { eq: SEAT + L(98, 132, 90, 70, 8), pr: ['lever:156,132', 'kpad'], ms: 2400,
+    fr: [{ x: 118, y: 128, t: 175, h1: [126, 134], f1: [189, 134], fa1: 160 }, { f1: [146, 164], fa1: 85 }] }
+});
 A.press = A.legpress;   // niedzielna suwnica
 
 // uzupełnij klatki: każda kolejna dziedziczy po poprzedniej, dalsze kończyny domyślnie obok bliższych
@@ -410,6 +441,8 @@ const MUS = {
   sprint: 'quads hams glutes calves', jump: 'quads glutes calves', legpress: 'quads glutes', press: 'quads glutes',
   legcurl: 'hams', lunge: 'quads glutes', calf: 'calves', plank: 'abs', wall: 'quads', hyper: 'lowback glutes hams',
   knee: 'abs', sidelunge: 'quads glutes', legext: 'quads', adduct: 'quads', abduct: 'glutes', hipthr: 'glutes hams',
+  fly: 'chest', chpress: 'chest delt arm', dbbench: 'chest arm', crossov: 'chest', skull: 'arm', rope: 'arm', ohtri: 'arm',
+  ezcurl: 'arm', hammer: 'arm', cabcurl: 'arm', inccurl: 'arm', pullnar: 'back arm', catlat: 'delt', facep: 'delt back', legcurls: 'hams',
   calfs: 'calves', ccrunch: 'abs', mcrunch: 'abs', twist: 'abs', sidebend: 'abs', stepup: 'quads glutes'
 };
 const f1 = v => v.toFixed(1);
@@ -429,7 +462,7 @@ const ell = (c, rx, ry, ang, fill) => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}
    potem obrócona o YAW wokół pionu i oglądana lekko z góry (EL). Bliższa strona: z > 0. */
 const YAW = 35 * R, CSY = Math.cos(YAW), SNY = Math.sin(YAW), EL = .16, CX = 150;
 // szerokość chwytu (z dłoni) i rozstaw stóp dla ćwiczeń, gdzie różni się od zwykłego
-const GRIP = { bench: 30, pulldn: 34, incl: 20, ohp: 22, knee: 22, push: 5, cabrow: 7, preach: 12, curl: 18, lat: 18 };
+const GRIP = { bench: 30, pulldn: 34, incl: 20, ohp: 22, knee: 22, push: 5, cabrow: 7, preach: 12, curl: 18, lat: 18, dbbench: 24, ezcurl: 16, hammer: 16, skull: 12, chpress: 20, pullnar: 6, cabcurl: 10, inccurl: 18, ohtri: 4 };
 function draw(ex, p, id) {
   const s = { e1: 1, e2: 1, k1: -1, k2: -1, ...ex.s };
   const mu = ' ' + (MUS[id] || '') + ' ', has = m => mu.includes(' ' + m + ' ');
@@ -446,14 +479,15 @@ function draw(ex, p, id) {
   const sh = add(hip, dv, 48), neck = add(hip, dv, 55), head = add(hip, dv, 65);
   let sh1 = sh, sh2 = sh, hp1 = hip, hp2 = hip;
   if (front) { const pv = [dv[1], -dv[0]]; sh1 = add(sh, pv, 12); sh2 = add(sh, pv, -12); hp1 = add(hip, pv, 7); hp2 = add(hip, pv, -7); }
-  const [el1, ha1] = ik(sh1, p.h1, 28, 26, s.e1), [el2, ha2] = ik(sh2, p.h2, 28, 26, s.e2);
+  const al = p.al ?? 1;   // al = skrót ramion w płaszczyźnie boku, gdy ręce idą na boki
+  const [el1, ha1] = ik(sh1, p.h1, 28 * al, 26 * al, s.e1), [el2, ha2] = ik(sh2, p.h2, 28 * al, 26 * al, s.e2);
   const [kn1, an1] = ik(hp1, p.f1, 37, 37, s.k1), [kn2, an2] = ik(hp2, p.f2, 37, 37, s.k2);
   const to1 = add(an1, dirv(p.fa1), 11), to2 = add(an2, dirv(p.fa2), 11);
   // głębokość: barki ±15, biodra ±9, dłonie wg chwytu, stopy ±10
   const zs = 12, zp = 7, zf = p.za ?? (id === 'legpress' || id === 'press' ? 13 : 10), zk = p.zk ?? (zp + zf) / 2 + 2;
   const zh = p.zg ?? (GRIP[id] || 15), z1 = zh + (p.zo || 0), z2 = -zh + (p.zo || 0);
   const P = {
-    sh1: pj(sh1, zs), sh2: pj(sh2, -zs), el1: pj(el1, (zs + z1) / 2), el2: pj(el2, (z2 - zs) / 2), ha1: pj(ha1, z1), ha2: pj(ha2, z2),
+    sh1: pj(sh1, zs), sh2: pj(sh2, -zs), el1: pj(el1, p.ze ?? (zs + z1) / 2), el2: pj(el2, p.ze ? -p.ze : (z2 - zs) / 2), ha1: pj(ha1, z1), ha2: pj(ha2, z2),
     hp1: pj(hp1, zp), hp2: pj(hp2, -zp), kn1: pj(kn1, zk), kn2: pj(kn2, -zk), an1: pj(an1, zf), an2: pj(an2, -zf),
     to1: pj(to1, zf), to2: pj(to2, -zf), hip: pj(hip, 0), sh: pj(sh, 0), neck: pj(neck, 0), head: pj(head, 0)
   };
@@ -476,6 +510,8 @@ function draw(ex, p, id) {
   // sztanga / hantle: tył przed ciałem, przód po ciele
   let back = '', fore = '';
   const plate = (c, r, col) => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(r * (front ? .35 : CSY))}" ry="${r}" fill="${col}" stroke="#8c93a3" stroke-width="1"/>`;
+  const M0 = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2];   // środek między dłońmi
+  const pad = (a, b, w) => line(a, b, w + 2, '#8c93a3') + line(a, b, w, DARK);   // ciemny element z jasną obwódką
   for (const pr of ex.pr || []) {
     const [kind, arg] = pr.split(':');
     if (kind === 'bar') {
@@ -490,19 +526,40 @@ function draw(ex, p, id) {
       fore += one(ha1, z1);
     }
     if (kind === 'cable') { const c = arg.split(',').map(Number); const m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2]; back += line(pj(c, 0), pj(m, 0), 1.6, '#8c93a3'); }
-    if (kind === 'handle') fore += line(P.ha2, P.ha1, 4, DARK);
+    // ez = krótka sztanga łamana; dbh = hantel chwytem młotkowym; dbv = jeden hantel oburącz, pionowo
+    if (kind === 'ez') {
+      const q = [-40, -26, -16, -6, 6, 16, 26, 40].map((z, i) => pj([M0[0], M0[1] + [0, 0, 3, -2, -2, 3, 0, 0][i]], z));
+      back += plate(pj(M0, -34), 12, DARK) + q.slice(0, 4).map((a, i) => line(a, q[i + 1], 3, '#b8bec9')).join('');
+      fore += q.slice(4, 7).map((a, i) => line(a, q[i + 5], 3, '#b8bec9')).join('') + plate(pj(M0, 34), 12, DARK) + plate(pj(M0, 34), 4, '#b8bec9');
+    }
+    if (kind === 'dbh') {
+      const one = (e, h, z) => { const l = Math.hypot(h[0] - e[0], h[1] - e[1]) || 1, n = [-(h[1] - e[1]) / l, (h[0] - e[0]) / l], a = pj(add(h, n, -9), z), b = pj(add(h, n, 9), z); return line(a, b, 3, '#b8bec9') + pad(a, a, 11) + pad(b, b, 11); };
+      back += one(el2, ha2, z2); fore += one(el1, ha1, z1);
+    }
+    if (kind === 'dbv') { const a = pj([M0[0], M0[1] - 4], 0), b = pj([M0[0], M0[1] + 16], 0); back += line(a, b, 3, '#b8bec9') + [a, b].map(c => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="9" ry="5" fill="${DARK}" stroke="#8c93a3"/>`).join(''); }
+    // rope = lina; xcab = brama (dwa wyciągi po bokach); cab1 = linka do jednej ręki; gripm = ramiona maszyny do obu dłoni
+    if (kind === 'rope') { const c = arg.split(',').map(Number), l = Math.hypot(c[0] - M0[0], c[1] - M0[1]) || 1, k = pj(add(M0, [(c[0] - M0[0]) / l, (c[1] - M0[1]) / l], 14), 0);
+      back += line(pj(c, 0), k, 1.6, '#8c93a3') + line(k, P.ha2, 3.5, '#b8bec9'); fore += line(k, P.ha1, 3.5, '#b8bec9'); }
+    if (kind === 'xcab') { const [x, y, z] = arg.split(',').map(Number);
+      back += line(pj([x, -26], -z), pj([x, F], -z), 6, EQ) + line(pj([x, -26], -z), pj([x, -26], z), 5, EQ) + line(pj([x, y], -z), P.ha2, 1.6, '#8c93a3');
+      fore += line(pj([x, y], z), P.ha1, 1.6, '#8c93a3') + line(pj([x, -26], z), pj([x, F], z), 6, EQ); }
+    if (kind === 'cab1') { const c = pj(arg.split(',').map(Number), 0); fore += line(c, P.ha1, 1.6, '#8c93a3') + pad(P.ha1, P.ha1, 7); }
+    if (kind === 'gripm') { const c = arg.split(',').map(Number);
+      const g = (h, z, zc) => line(pj(c, zc), pj([h[0], h[1] - 9], z), 4.5, '#6b7180') + pad(pj([h[0], h[1] - 9], z), pj([h[0], h[1] + 9], z), 5);
+      back += line(pj(c, -16), pj(c, 16), 6, '#6b7180') + g(ha2, z2, -16); fore += g(ha1, z1, 16); }
+    if (kind === 'handle') fore += pad(P.ha2, P.ha1, 4);
     if (kind === 'sled') {
-      const u = [0.707, 0.707], c = add(an1, [0.707, -0.707], 6), A1 = add(c, u, -22), B1 = add(c, u, 16);
+      const u = [0.707, 0.707], c = add(an1, [0.707, -0.707], 6), lo = id === 'press' ? -16 : 0, A1 = add(c, u, -22 + lo), B1 = add(c, u, 16 + lo * .5);
       const q = [pj(A1, 24), pj(B1, 24), pj(B1, -24), pj(A1, -24)];
       back += `<polygon points="${q.map(v => f1(v[0]) + ',' + f1(v[1])).join(' ')}" fill="#3a3e48" stroke="#8c93a3"/>` + plate(pj(add(c, [0.707, -0.707], 18), -30), 14, DARK);
     }
     // arm:x,y = ramię maszyny od osi do dłoni; kpad = wałek na kolanach; spad = poduszki na barkach; tower:x,z = słupek wyciągu z boku
-    if (kind === 'arm') { const c = arg.split(',').map(Number); back += line(pj(c, 0), pj(ha1, 0), 5, '#6b7180'); fore += line(P.ha2, P.ha1, 5, DARK); }
-    if (kind === 'kpad') fore += line(pj([kn1[0], kn1[1] - 7], -18), pj([kn1[0], kn1[1] - 7], 18), 11, DARK);
-    if (kind === 'spad') fore += line(pj([sh[0], sh[1] - 6], -20), pj([sh[0], sh[1] - 6], 20), 10, DARK) + line(pj([sh[0] - 8, sh[1] - 10], -24), pj([sh[0] - 8, -30], -24), 5, '#6b7180');
+    if (kind === 'arm') { const c = arg.split(',').map(Number); back += line(pj(c, 0), pj(ha1, 0), 5, '#6b7180'); fore += pad(P.ha2, P.ha1, 5); }
+    if (kind === 'kpad') fore += pad(pj([kn1[0], kn1[1] - 7], -18), pj([kn1[0], kn1[1] - 7], 18), 11);
+    if (kind === 'spad') fore += pad(pj([sh[0], sh[1] - 6], -20), pj([sh[0], sh[1] - 6], 20), 10) + line(pj([sh[0] - 8, sh[1] - 10], -24), pj([sh[0] - 8, -30], -24), 5, '#6b7180');
     if (kind === 'tower') { const [x, z] = arg.split(',').map(Number), m = [(ha1[0] + ha2[0]) / 2, (ha1[1] + ha2[1]) / 2];
-      back += line(pj([x, -26], z), pj([x, F], z), 6, EQ) + line(pj([x, m[1]], z - 6), P.ha1, 1.6, '#8c93a3'); fore += line(P.ha2, P.ha1, 4, DARK); }
-    if (kind === 'lever') { const c = arg.split(',').map(Number); fore += line(pj(c, 0), pj(an1, 0), 5, '#6b7180') + line(pj(an1, -16), pj(an1, 16), 13, DARK); }
+      back += line(pj([x, -26], z), pj([x, F], z), 6, EQ) + line(pj([x, m[1]], z - 6), P.ha1, 1.6, '#8c93a3'); fore += pad(P.ha2, P.ha1, 4); }
+    if (kind === 'lever') { const c = arg.split(',').map(Number); fore += line(pj(c, 0), pj(an1, 0), 5, '#6b7180') + pad(pj(an1, -16), pj(an1, 16), 13); }
   }
 
   // dalsza strona
@@ -519,13 +576,15 @@ function draw(ex, p, id) {
   if (has('back')) o += two(31, -6, 9, 4.5);
   if (has('lowback')) o += two(13, -6, 6, 3.5);
   if (has('glutes')) o += `<circle cx="${f1(glute[0])}" cy="${f1(glute[1])}" r="7" fill="${M}"/>`;
-  if (has('delt')) o += [P.sh1, P.sh2].map(c => `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="6" fill="${M}"/>`).join('');
+  // barki: dalszy pod ręką, bliższy na ręce, żeby był widoczny (przy pracy jednej ręki tylko pracujący)
+  const delt = c => has('delt') ? `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="6" fill="${M}"/>` : '';
+  if (id !== 'catlat') o += delt(P.sh2);
   // linia mostka i brzucha dla detalu
   o += line(pj(add(add(hip, dv, 44), nF, 8), 0), pj(add(add(hip, dv, 8), nF, 8), 0), 1, 'rgba(255,255,255,.14)');
   // szyja i głowa
   o += seg(P.sh, P.neck, 8, 8, 7.5, SK, OUT) + ell(P.head, 10.5, 9, ang, SK).replace('/>', ` stroke="${OUT}" stroke-width="1.1"/>`);
   // bliższa strona
-  o += leg(P.hp1, P.kn1, P.an1, P.to1, SK) + arm(P.sh1, P.el1, P.ha1, SK) + fore;
+  o += leg(P.hp1, P.kn1, P.an1, P.to1, SK) + arm(P.sh1, P.el1, P.ha1, SK) + delt(P.sh1) + fore;
   return o.replaceAll('fill="url(#mu)"', 'fill="url(#mu)" filter="url(#gl)"');
 }
 const DEFS = '<defs>' +
@@ -577,6 +636,7 @@ const MONTHS = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec'
 
 /* ================= plan bazowy ================= */
 // s = serie, r = powtórzenia / czas, x = dopisek
+// plan do 28.12.2026: zostaje, żeby minione dni pokazywały to, co było robione
 const BASE = {
   1: { t: 'Góra A', ex: [
     { id: 'bench', n: 'Wyciskanie sztangi na ławce płaskiej', p: 'klatka', s: 3, r: '6-8' },
@@ -586,7 +646,6 @@ const BASE = {
     { id: 'preach', n: 'Modlitewnik', p: 'biceps', s: 2, r: '10-12' },
     { id: 'push', n: 'Prostowanie ramion na wyciągu', p: 'triceps', s: 2, r: '10-12' },
     { id: 'walk', n: 'Marsz pod górkę', p: 'kondycja', r: '15-20 min' } ] },
-  // środa i niedziela: ćwiczenia stałe + wersja A (tygodnie nieparzyste) albo B (parzyste)
   3: { t: 'Nogi + brzuch', ex: [
     { id: 'legpress', n: 'Suwnica', p: 'uda, pośladki', s: 3, r: '8-10' },
     { id: 'legcurl', n: 'Uginanie nóg na maszynie', p: 'tył uda', s: 3, r: '10-12' },
@@ -595,12 +654,7 @@ const BASE = {
     { id: 'lunge', n: 'Wykroki z hantlami', p: 'uda, pośladki', s: 3, r: '10', x: 'na nogę' },
     { id: 'calf', n: 'Wspięcia na palce na maszynie, stojąc', p: 'łydki', s: 3, r: '12-15' },
     { id: 'ccrunch', n: 'Brzuszki na wyciągu, klęcząc', p: 'brzuch', s: 3, r: '12-15' },
-    { id: 'twist', n: 'Skręty tułowia na wyciągu', p: 'boki brzucha', s: 3, r: '10-12', x: 'na stronę' } ],
-    B: [
-    { id: 'stepup', n: 'Wejścia na skrzynię z hantlami', p: 'uda, pośladki', s: 3, r: '10', x: 'na nogę' },
-    { id: 'calfs', n: 'Wspięcia na palce na maszynie, siedząc', p: 'łydki', s: 3, r: '12-15' },
-    { id: 'mcrunch', n: 'Brzuszki na maszynie', p: 'brzuch', s: 3, r: '12-15' },
-    { id: 'sidebend', n: 'Skłony boczne z hantlem', p: 'boki brzucha', s: 3, r: '12', x: 'na stronę' } ] },
+    { id: 'twist', n: 'Skręty tułowia na wyciągu', p: 'boki brzucha', s: 3, r: '10-12', x: 'na stronę' } ] },
   5: { t: 'Góra B', ex: [
     { id: 'incl', n: 'Wyciskanie hantli na skosie', p: 'górna klatka', s: 3, r: '8-10' },
     { id: 'pulldn', n: 'Ściąganie drążka do klatki', p: 'plecy', s: 3, r: '8-10' },
@@ -618,11 +672,58 @@ const BASE = {
     A: [
     { id: 'legcurl', n: 'Uginanie nóg na maszynie', p: 'tył uda', s: 2, r: '10-12' },
     { id: 'hipthr', n: 'Unoszenie bioder na maszynie', p: 'pośladki', s: 3, r: '10-12' },
-    { id: 'mcrunch', n: 'Brzuszki na maszynie', p: 'brzuch', s: 3, r: '12-15' } ],
-    B: [
-    { id: 'legext', n: 'Prostowanie nóg na maszynie', p: 'przód uda', s: 2, r: '12-15' },
-    { id: 'abduct', n: 'Odwodzenie nóg na maszynie', p: 'pośladki', s: 3, r: '12-15' },
-    { id: 'ccrunch', n: 'Brzuszki na wyciągu, klęcząc', p: 'brzuch', s: 3, r: '12-15' } ] }
+    { id: 'mcrunch', n: 'Brzuszki na maszynie', p: 'brzuch', s: 3, r: '12-15' } ] }
+};
+
+// nowy plan, od 29.12.2026
+const NEW_FROM = D(2026, 12, 29);
+const PLAN2 = {
+  1: { t: 'Góra A', tag: 'ciężej', ex: [
+    { id: 'bench', n: 'Wyciskanie sztangi na ławce płaskiej', p: 'klatka · w stojaku z zabezpieczeniami', s: 3, r: '6-8' },
+    { id: 'incl', n: 'Wyciskanie hantli na skosie', p: 'klatka', s: 3, r: '8-10' },
+    { id: 'fly', n: 'Rozpiętki na maszynie', p: 'klatka', s: 2, r: '12-15' },
+    { id: 'dbrow', n: 'Wiosłowanie hantlem', p: 'plecy', s: 3, r: '8-10', x: 'na stronę' },
+    { id: 'pulldn', n: 'Ściąganie drążka szeroko', p: 'plecy', s: 3, r: '8-12' },
+    { id: 'ohp', n: 'Wyciskanie hantli nad głowę, siedząc', p: 'barki', s: 3, r: '8-10' },
+    { id: 'lat', n: 'Wznosy hantli bokiem', p: 'barki', s: 3, r: '12-15' },
+    { id: 'ezcurl', n: 'Uginanie ze sztangą łamaną', p: 'biceps', s: 3, r: '8-10' },
+    { id: 'preach', n: 'Modlitewnik', p: 'biceps', s: 2, r: '10-12' },
+    { id: 'hammer', n: 'Uginanie młotkowe', p: 'biceps', s: 2, r: '10-12' },
+    { id: 'skull', n: 'Wyciskanie francuskie sztangą łamaną', p: 'triceps', s: 3, r: '8-10' },
+    { id: 'rope', n: 'Prostowanie ramion na wyciągu, lina', p: 'triceps', s: 2, r: '12-15' },
+    { id: 'walk', n: 'Marsz pod górkę', p: 'kondycja', r: '15 min' } ] },
+  3: { t: 'Nogi A', tag: 'ciężej', ex: [
+    { id: 'legpress', n: 'Suwnica', p: 'uda', s: 4, r: '8-10' },
+    { id: 'lunge', n: 'Wykroki z hantlami', p: 'uda, pośladki', s: 3, r: '10', x: 'na nogę' },
+    { id: 'legext', n: 'Prostowanie nóg na maszynie', p: 'przód uda', s: 3, r: '12-15' },
+    { id: 'legcurl', n: 'Uginanie nóg leżąc', p: 'tył uda', s: 3, r: '10-12' },
+    { id: 'hipthr', n: 'Unoszenie bioder na maszynie', p: 'pośladki', s: 3, r: '10-12' },
+    { id: 'calf', n: 'Wspięcia na palce, stojąc', p: 'łydki', s: 4, r: '12-15' },
+    { id: 'ccrunch', n: 'Brzuszki na wyciągu, klęcząc', p: 'brzuch', s: 3, r: '12-15' } ] },
+  5: { t: 'Góra B', tag: 'więcej powt.', ex: [
+    { id: 'chpress', n: 'Wyciskanie na maszynie, siedząc', p: 'klatka', s: 3, r: '8-10' },
+    { id: 'dbbench', n: 'Wyciskanie hantli na płaskiej ławce', p: 'klatka', s: 3, r: '10-12' },
+    { id: 'crossov', n: 'Krzyżowanie linek na bramie', p: 'klatka', s: 2, r: '12-15' },
+    { id: 'cabrow', n: 'Wiosłowanie na wyciągu, siedząc', p: 'plecy', s: 3, r: '8-12' },
+    { id: 'pullnar', n: 'Ściąganie drążka wąsko', p: 'plecy', s: 3, r: '10-12' },
+    { id: 'catlat', n: 'Wznosy bokiem na wyciągu', p: 'barki', s: 3, r: '12-15' },
+    { id: 'facep', n: 'Przyciąganie liny do twarzy', p: 'tył barków', s: 3, r: '12-15' },
+    { id: 'curl', n: 'Uginanie z hantlami z supinacją', p: 'biceps', s: 3, r: '8-10' },
+    { id: 'cabcurl', n: 'Uginanie na wyciągu', p: 'biceps', s: 2, r: '10-12' },
+    { id: 'inccurl', n: 'Uginanie na ławce skośnej', p: 'biceps', s: 2, r: '10-12' },
+    { id: 'push', n: 'Prostowanie ramion na wyciągu, drążek', p: 'triceps', s: 3, r: '10-12' },
+    { id: 'ohtri', n: 'Prostowanie hantla zza głowy', p: 'triceps', s: 2, r: '10-12' },
+    { id: 'walk', n: 'Marsz pod górkę', p: 'kondycja', r: '15 min' } ] },
+  6: BASE[6],
+  0: { t: 'Nogi B + szybkość', ex: [
+    { id: 'sprint', n: 'Przebieżki', p: 'szybkość', s: 6, r: '40 m', x: 'ok. 80% prędkości' },
+    { id: 'stepup', n: 'Wejścia na skrzynię z hantlami', p: 'uda, pośladki', s: 3, r: '10', x: 'na nogę' },
+    { id: 'press', n: 'Suwnica, nogi niżej na platformie', p: 'uda', s: 3, r: '12-15' },
+    { id: 'legcurls', n: 'Uginanie nóg siedząc', p: 'tył uda', s: 3, r: '10-12' },
+    { id: 'hyper', n: 'Wyprosty na ławce rzymskiej', p: 'dół pleców, pośladki', s: 3, r: '10-12' },
+    { id: 'abduct', n: 'Odwodzenie nóg na maszynie', p: 'pośladki', s: 2, r: '15' },
+    { id: 'calfs', n: 'Wspięcia na palce, siedząc', p: 'łydki', s: 3, r: '15' },
+    { id: 'mcrunch', n: 'Brzuszki na maszynie', p: 'brzuch', s: 3, r: '12-15' } ] }
 };
 
 /* ================= etapy ================= */
@@ -665,14 +766,10 @@ function ownPlan(d, raw) {
   if (wd === 2 || wd === 4) return { rest: true, t: 'Odpoczynek', st };
   // niedziela: jeśli trening zrobiony już w sobotę, niedziela jest wolna
   if (wd === 0 && !raw && rec(key(addDays(d, -1))).t === 'yes') return { rest: true, t: 'Odpoczynek', st, info: 'Trening zrobiony w sobotę' };
-  const b = BASE[wd];
-  const ver = b.A ? (weekOf(d) % 2 ? 'A' : 'B') : null;   // wersja A/B na zmianę co tydzień
-  let ex = [...b.ex, ...(ver ? b[ver] : [])].map(e => ({ ...e }));
-  const slope = st.n >= 2 && st.n <= 4;   // dodatki na stok
+  const isNew = d >= NEW_FROM;
+  const b = (isNew ? PLAN2 : BASE)[wd];
+  let ex = [...b.ex, ...(b.A || [])].map(e => ({ ...e }));
   const light = st.n === 1 || st.n === 3 || st.n === 5;
-
-  // tygodnie 3-16: w niedzielę ćwiczenie 4 zamienione na wykroki w bok
-  if (slope && wd === 0) ex[3] = { id: 'sidelunge', n: 'Wykroki w bok z hantlem', p: 'uda, pośladki', s: 2, r: '10', x: 'na nogę' };
 
   if (st.n === 4) {
     ex = ex.map(e => {
@@ -684,10 +781,10 @@ function ownPlan(d, raw) {
   }
   if (light) ex = ex.map(e => e.id === 'sprint' ? { ...e, s: 4 } : (e.s > 2 ? { ...e, s: 2 } : e));
   if (st.n === 6) ex = ex.map(e => e.id === 'sprint' ? { ...e, r: '60 m' } : e);
-  const [v, inc, time] = st.walk;
+  const [v, inc, t0] = st.walk, time = isNew ? '15 min' : t0;   // w nowym planie marsz zawsze 15 min
   ex = ex.map(e => e.id === 'walk' ? { ...e, r: time, p: v + ' · nachylenie ' + inc } : e);
 
-  return { t: b.t, ex, st, ver, pool: wd === 6 };
+  return { t: b.t, ex, st, tag: st.lighter ? null : b.A ? 'wersja A' : b.tag, pool: wd === 6 };
 }
 
 /* ================= zapis ================= */
@@ -839,7 +936,7 @@ function renderFoot() {
   let info = '', ring = '';
   if (p && !p.rest) {
     const r = rec(key(TODAY)), n = p.ex.length, done = p.ex.filter(e => r.d.includes(e.id)).length;
-    info = n + (n === 1 ? ' ćwiczenie' : n < 5 ? ' ćwiczenia' : ' ćwiczeń') + ' · Tydzień ' + weekOf(TODAY) + (p.ver ? ' · wersja ' + p.ver : '');
+    info = n + (n === 1 ? ' ćwiczenie' : n < 5 ? ' ćwiczenia' : ' ćwiczeń') + ' · Tydzień ' + weekOf(TODAY) + (p.tag ? ' · ' + p.tag : '');
     if (r.s === 'yes' || done === n) ring = `<span class="go">Zrobione ✓</span>`;
     else if (!done) ring = `<span class="go">Zacznij →</span>`;
     else { const C = 2 * Math.PI * 24, f = done / n;
@@ -874,7 +971,7 @@ function renderDay() {
   const future = d > TODAY;
   $('dayDate').textContent = d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const canMove = !p.rest && d >= TODAY;   // przełożyć można dziś lub później
-  let h = `<h2>${esc(p.t)}</h2><div class="chips"><span class="stage">Tydzień ${weekOf(d)}${p.st.lighter ? ' · lżejszy' : ''}${p.ver ? ' · wersja ' + p.ver : ''}</span>` +
+  let h = `<h2>${esc(p.t)}</h2><div class="chips"><span class="stage">Tydzień ${weekOf(d)}${p.st.lighter ? ' · lżejszy' : ''}${p.tag ? ' · ' + p.tag : ''}</span>` +
     (canMove ? '<button class="move" id="moveBtn">Przełóż na jutro →</button>' : '') + '</div>';
   if (p.info) h += `<p class="note">${esc(p.info)}</p>`;
   else if (!p.rest && !p.pool && p.st.note) h += `<p class="note">${esc(p.st.note)}</p>`;
@@ -1034,8 +1131,7 @@ const fmt = v => (Math.round(v * 10) / 10).toLocaleString('pl-PL');
 const short = k => { const d = parse(k); return d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0'); };
 // nazwy ćwiczeń z planu
 const NAMES = {};
-for (const b of Object.values(BASE)) for (const e of [...b.ex, ...(b.A || []), ...(b.B || [])]) NAMES[e.id] ??= e.n;
-NAMES.sidelunge = 'Wykroki w bok z hantlem';
+for (const b of [...Object.values(PLAN2), ...Object.values(BASE)]) for (const e of [...b.ex, ...(b.A || [])]) NAMES[e.id] ??= e.n;
 
 function drawW() {
   const svg = $('wChart'), ks = Object.keys(W).sort(), w = svg.clientWidth || 320, h = 150;
