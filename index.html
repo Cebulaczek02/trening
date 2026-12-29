@@ -769,7 +769,7 @@ function ownPlan(d, raw) {
   const isNew = d >= NEW_FROM;
   const b = (isNew ? PLAN2 : BASE)[wd];
   let ex = [...b.ex, ...(b.A || [])].map(e => ({ ...e }));
-  const light = st.n === 1 || st.n === 3 || st.n === 5;
+  const light = (st.n === 1 && !isNew) || st.n === 3 || st.n === 5;   // nowy plan od razu z pełną liczbą serii
 
   if (st.n === 4) {
     ex = ex.map(e => {
